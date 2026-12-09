@@ -12,6 +12,8 @@
 
 纯客户端补丁，不注册任何物品、方块或命令，不改任何玩法数值。
 
+<img width="1920" height="991" alt="image" src="https://github.com/user-attachments/assets/58926ba7-5ae5-45fc-97b4-0529bea5e94c" />
+
 ---
 
 ## 症状
