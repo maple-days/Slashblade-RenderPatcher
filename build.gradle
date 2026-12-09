@@ -251,12 +251,11 @@ jar {
         if (!mixinConfigs.isEmpty()) {
             attribute_map['MixinConfigs'] = mixinConfigs.join(',')
         }
-        // 包里只有 _MixinBootstrap、没有 MixinBooter，所以自带 TweakClass 自举 Mixin
-        // （与包内 Nothirium 的做法一致）：MixinTweaker 会读取本 jar 清单的 MixinConfigs。
-        if (propertyBool('use_mixins')) {
-            attribute_map['TweakClass'] = 'org.spongepowered.asm.launch.MixinTweaker'
-            attribute_map['TweakOrder'] = '0'
-        }
+        // 注意：不要在这里加 TweakClass。
+        // Cleanroom 的 mixin 由自带的 mixinbooter 负责，注册方式是实现
+        // zone.rong.mixinbooter.ILateMixinLoader（见 SlashbladePatcherMixinLoader）。
+        // 若同时声明 TweakClass 与 FMLCorePlugin，Forge 会跳过 coremod；清单里的
+        // MixinConfigs 属性在 Cleanroom 上也不会被读取。
         def mixinConnectorClass = propertyString('mixin_connector_class')
         if (!mixinConnectorClass.isEmpty()) {
             attribute_map['MixinConnector'] = mixinConnectorClass
