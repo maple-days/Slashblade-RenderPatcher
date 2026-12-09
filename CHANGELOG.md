@@ -5,8 +5,10 @@
 ## [1.0.0] - 2026-12-09
 
 ### Fixed
-- 第一人称下同一把刀被画出两把：`LayerSlashBlade.render` 在 `combo.mainHandCombo != null`
-  时无条件把 `handsLoop` 设为 2，而只有副手真的拿着刀才会设置 `doOffhandRender`。
-  副手为空时第 0 轮循环两个分支都不进，导致同一把刀在当前姿态和 `mainHandCombo` 姿态
-  上各画一次。
-- 只影响 `Force1` / `Force2` / `Force6` / `Stinger` 四个连段，因此表现为「特定条件才复现」。
+- 第一人称下自己手上出现两把刀。触发条件是视野里有**另一个拿着拔刀剑的实体**
+  （女仆、别的玩家）：别人的手持物同样会走 `BladeSpecialRender.renderByItem` →
+  `render()`，而它的 `THIRD_PERSON_*` 分支也会调用
+  `BladeFirstPersonRender.getInstance().render()`。那个方法只判断摄像机模式、
+  并且画的是本地玩家，于是在自己的手上多画了一遍。
+- 修法：调用前用 `BladeModel.user` 确认当前渲染的确实是本地玩家。
+  别人的刀仍由各自的 `LayerSlashBlade` 绘制，不受影响。

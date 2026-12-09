@@ -5,7 +5,7 @@
     "compatibilityLevel": "JAVA_8",
     "refmap": "mixins.slashbladepatcher.refmap.json",
     "client": [
-        "MixinLayerSlashBlade"
+        "MixinBladeSpecialRender"
     ],
     "injectors": {
         "defaultRequire": 1
