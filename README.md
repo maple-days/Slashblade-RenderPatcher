@@ -82,7 +82,7 @@ private void onlyForLocalPlayer(BladeFirstPersonRender firstPerson) {
 ## 安装
 
 1. 装好 **SlashBlade**（`flammpfeil.slashblade`）
-2. 把 `slashbladerenderpatcher-<version>.jar` 放进 `mods/`
+2. 把 `Slashblade-RenderPatcher-<version>.jar` 放进 `mods/`
 3. 启动即可，无配置项
 
 Mixin 通过 Cleanroom 自带的 **mixinbooter**（`ILateMixinLoader`）注册，
@@ -104,7 +104,7 @@ Mixin 通过 Cleanroom 自带的 **mixinbooter**（`ILateMixinLoader`）注册�
 
 ```bash
 ./gradlew build
-# 产物：build/libs/slashbladerenderpatcher-<version>.jar
+# 产物：build/libs/Slashblade-RenderPatcher-<version>.jar
 ```
 
 ## 已知未处理
