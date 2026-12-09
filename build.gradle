@@ -118,9 +118,12 @@ repositories {
         name 'CleanroomMC Maven'
         url 'https://maven.cleanroommc.com'
     }
+    // SlashBlade 本体走本地 libs/（jar 不入库，见 .gitignore）
+    flatDir { dirs 'libs' }
 }
 
 dependencies {
+    compileOnly name: 'slashblade'
     if (propertyBool('use_modern_java_syntax')) {
         annotationProcessor 'com.github.bsideup.jabel:jabel-javac-plugin:1.0.0'
         // Workaround for https://github.com/bsideup/jabel/issues/174
@@ -247,6 +250,12 @@ jar {
         def mixinConfigs = propertyStringList('mixin_configs')
         if (!mixinConfigs.isEmpty()) {
             attribute_map['MixinConfigs'] = mixinConfigs.join(',')
+        }
+        // 包里只有 _MixinBootstrap、没有 MixinBooter，所以自带 TweakClass 自举 Mixin
+        // （与包内 Nothirium 的做法一致）：MixinTweaker 会读取本 jar 清单的 MixinConfigs。
+        if (propertyBool('use_mixins')) {
+            attribute_map['TweakClass'] = 'org.spongepowered.asm.launch.MixinTweaker'
+            attribute_map['TweakOrder'] = '0'
         }
         def mixinConnectorClass = propertyString('mixin_connector_class')
         if (!mixinConnectorClass.isEmpty()) {
