@@ -1,4 +1,4 @@
-package com.mfn233.slashbladepatcher;
+package com.mfn233.slashbladerenderpatcher;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.EntityLivingBase;
@@ -63,9 +63,9 @@ public final class BladeRenderState {
             Field field = bladeModel.getDeclaredField(USER_FIELD);
             field.setAccessible(true);
             userField = field;
-            SlashbladePatcher.LOGGER.info("Resolved BladeModel.{} for the first-person guard", USER_FIELD);
+            SlashbladeRenderPatcher.LOGGER.info("Resolved BladeModel.{} for the first-person guard", USER_FIELD);
         } catch (Throwable t) {
-            SlashbladePatcher.LOGGER.warn(
+            SlashbladeRenderPatcher.LOGGER.warn(
                     "Cannot resolve {}.{} - the duplicate-blade fix falls back to vanilla behaviour",
                     BLADE_MODEL, USER_FIELD, t);
         }

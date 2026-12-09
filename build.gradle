@@ -50,7 +50,7 @@ version = propertyString('mod_version')
 group = propertyString('root_package')
 
 base {
-    archivesName.set(propertyString('mod_id'))
+    archivesName.set(propertyString('archive_name'))
 }
 
 tasks.decompressDecompiledSources.enabled !propertyBool('change_minecraft_sources') || !layout.buildDirectory.dir('rfg/minecraft-src').get().asFile.exists()
@@ -253,7 +253,7 @@ jar {
         }
         // 注意：不要在这里加 TweakClass。
         // Cleanroom 的 mixin 由自带的 mixinbooter 负责，注册方式是实现
-        // zone.rong.mixinbooter.ILateMixinLoader（见 SlashbladePatcherMixinLoader）。
+        // zone.rong.mixinbooter.ILateMixinLoader（见 SlashbladeRenderPatcherMixinLoader）。
         // 若同时声明 TweakClass 与 FMLCorePlugin，Forge 会跳过 coremod；清单里的
         // MixinConfigs 属性在 Cleanroom 上也不会被读取。
         def mixinConnectorClass = propertyString('mixin_connector_class')

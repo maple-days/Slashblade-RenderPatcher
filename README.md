@@ -6,7 +6,7 @@
   <sub><b>Maple Days</b> · 《打脸日常》整合包工具 · Minecraft 1.12.2</sub>
 </p>
 
-# Slashblade Patcher
+# Slashblade Render Patcher
 
 修掉 SlashBlade 在**第一人称下把自己的刀画两遍**的问题。
 
@@ -82,7 +82,7 @@ private void onlyForLocalPlayer(BladeFirstPersonRender firstPerson) {
 ## 安装
 
 1. 装好 **SlashBlade**（`flammpfeil.slashblade`）
-2. 把 `slashbladepatcher-<version>.jar` 放进 `mods/`
+2. 把 `slashbladerenderpatcher-<version>.jar` 放进 `mods/`
 3. 启动即可，无配置项
 
 Mixin 通过 Cleanroom 自带的 **mixinbooter**（`ILateMixinLoader`）注册，
@@ -104,7 +104,7 @@ Mixin 通过 Cleanroom 自带的 **mixinbooter**（`ILateMixinLoader`）注册�
 
 ```bash
 ./gradlew build
-# 产物：build/libs/slashbladepatcher-<version>.jar
+# 产物：build/libs/slashbladerenderpatcher-<version>.jar
 ```
 
 ## 已知未处理

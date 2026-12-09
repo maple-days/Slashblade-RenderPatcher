@@ -1,9 +1,9 @@
 {
     "required": true,
     "minVersion": "0.8",
-    "package": "com.mfn233.slashbladepatcher.mixin",
+    "package": "com.mfn233.slashbladerenderpatcher.mixin",
     "compatibilityLevel": "JAVA_8",
-    "refmap": "mixins.slashbladepatcher.refmap.json",
+    "refmap": "mixins.slashbladerenderpatcher.refmap.json",
     "client": [
         "MixinBladeSpecialRender"
     ],

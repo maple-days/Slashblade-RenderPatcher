@@ -1,6 +1,6 @@
-package com.mfn233.slashbladepatcher.mixin;
+package com.mfn233.slashbladerenderpatcher.mixin;
 
-import com.mfn233.slashbladepatcher.BladeRenderState;
+import com.mfn233.slashbladerenderpatcher.BladeRenderState;
 import mods.flammpfeil.slashblade.client.renderer.entity.BladeFirstPersonRender;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -69,7 +69,7 @@ public class MixinBladeSpecialRender {
                     value = "INVOKE",
                     target = "Lmods/flammpfeil/slashblade/client/renderer/entity/BladeFirstPersonRender;render()V"),
             require = 1)
-    private void slashbladePatcher$onlyForLocalPlayer(BladeFirstPersonRender firstPerson) {
+    private void slashbladeRenderPatcher$onlyForLocalPlayer(BladeFirstPersonRender firstPerson) {
         if (BladeRenderState.isRenderingLocalPlayer()) {
             firstPerson.render();
         }
